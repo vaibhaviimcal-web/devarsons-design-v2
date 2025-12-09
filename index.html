@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devarsons Industries | Design V2 - Bold & Colorful</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #D4622F;
+            --secondary: #C9A961;
+            --dark: #1A1A1A;
+            --white: #FFFFFF;
+            --grey: #F5F5F5;
+            --text: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Landing Page - Video Style */
+        .landing {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1.5s ease;
+        }
+
+        .landing.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .landing::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 98, 47, 0.2) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .keyword-sequence {
+            position: relative;
+            z-index: 2;
+        }
+
+        .keyword-item {
+            text-align: center;
+            margin: 2rem 0;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .keyword-action {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .keyword-detail {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+        }
+
+        .landing-logo {
+            margin-top: 5rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .landing-logo img {
+            max-width: 400px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 40px rgba(212, 98, 47, 0.5));
+        }
+
+        .landing-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.2em;
+        }
+
+        .enter-site {
+            margin-top: 3rem;
+            padding: 1.5rem 4rem;
+            background: linear-gradient(135deg, var(--primary), #E85A2F);
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            box-shadow: 0 10px 40px rgba(212, 98, 47, 0.4);
+        }
+
+        .enter-site:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 60px rgba(212, 98, 47, 0.6);
+        }
+
+        /* Main Site */
+        .main-site {
+            display: none;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .main-site.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Navigation - Colorful */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), #E85A2F);
+            padding: 1.5rem 5%;
+            box-shadow: 0 4px 30px rgba(212, 98, 47, 0.3);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 55px;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--white);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero - Bold & Energetic */
+        .hero {
+            min-height: 100vh;
+            padding: 12rem 5% 6rem;
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: linear-gradient(135deg, rgba(212, 98, 47, 0.1), rgba(201, 169, 97, 0.1));
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, 50px) rotate(10deg); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 3rem;
+            background: linear-gradient(135deg, var(--primary), #E85A2F);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(212, 98, 47, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 60px rgba(212, 98, 47, 0.5);
+        }
+
+        /* Stats Counter - Animated */
+        .stats-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary), #E85A2F);
+            color: var(--white);
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Buzzwords - Card Style */
+        .buzzwords-section {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .buzzwords-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .buzz-card {
+            background: linear-gradient(135deg, #FFF5F0, #FFFFFF);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+        }
+
+        .buzz-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(212, 98, 47, 0.3);
+            border-color: var(--primary);
+        }
+
+        .buzz-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .buzz-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .buzz-desc {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Accreditations - Bold */
+        .accred-section {
+            padding: 6rem 5%;
+            background: var(--grey);
+        }
+
+        .accred-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .accred-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-top: 5px solid var(--primary);
+        }
+
+        .accred-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 98, 47, 0.2);
+        }
+
+        .accred-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .accred-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .accred-desc {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .content-section h2 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content-section p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, var(--primary), #E85A2F);
+            color: var(--white);
+            padding: 4rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.6;
+            box-shadow: 0 20px 60px rgba(212, 98, 47, 0.3);
+        }
+
+        .quote-author {
+            font-style: normal;
+            font-weight: 700;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Products - Colorful Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #FFF5F0, #FFFFFF);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(212, 98, 47, 0.3);
+            border-left-width: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .product-card p {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Footer - Gradient */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #2A2A2A);
+            color: var(--white);
+            padding: 5rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo img {
+            max-width: 220px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .keyword-action {
+                font-size: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing" id="landing">
+        <div class="keyword-sequence">
+            <div class="keyword-item" id="k1">
+                <span class="keyword-action">Listen</span>
+                <span class="keyword-detail">to the customer</span>
+            </div>
+            <div class="keyword-item" id="k2">
+                <span class="keyword-action">Understand</span>
+                <span class="keyword-detail">the problem</span>
+            </div>
+            <div class="keyword-item" id="k3">
+                <span class="keyword-action">Define</span>
+                <span class="keyword-detail">the path</span>
+            </div>
+            <div class="keyword-item" id="k4">
+                <span class="keyword-action">Iterate</span>
+                <span class="keyword-detail">the product</span>
+            </div>
+            <div class="keyword-item" id="k5">
+                <span class="keyword-action">Dominate</span>
+                <span class="keyword-detail">the market</span>
+            </div>
+        </div>
+        
+        <div class="landing-logo" id="logoContainer">
+            <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/cab453ed-7d3e-4dfa-9012-038dbc50c1c5/2025-12-05T07-12-42-590Z-32a28241-chat-image-1764918762570-0.jpg" alt="Devarsons Industries">
+            <div class="landing-tagline">The Colour Solution Company</div>
+        </div>
+        
+        <button class="enter-site" onclick="enterWebsite()">Enter Website</button>
+    </div>
+
+    <!-- Main Website -->
+    <div class="main-site" id="mainSite">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/cab453ed-7d3e-4dfa-9012-038dbc50c1c5/2025-12-05T07-12-42-590Z-32a28241-chat-image-1764918762570-0.jpg" alt="Devarsons">
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#philosophy">Philosophy</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-badge">🏆 Established 1923</div>
+                <h1 class="hero-title">
+                    Colour Innovation<br>
+                    <span class="gradient-text">For 102 Years</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Global leader in specialty colorants. ISO certified, SAP integrated, 
+                    and trusted by MNCs worldwide for application-driven solutions.
+                </p>
+                <a href="#about" class="hero-cta">Discover Our Story →</a>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">102</div>
+                    <div class="stat-label">Years Strong</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">SAP Integrated</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Debt</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">ISO</div>
+                    <div class="stat-label">Triple Certified</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buzzwords Section -->
+        <section class="buzzwords-section">
+            <div class="section-header">
+                <h2 class="section-title">Why <span class="gradient">Devarsons</span></h2>
+                <p class="section-subtitle">Excellence in every aspect of our operations</p>
+            </div>
+            
+            <div class="buzzwords-grid">
+                <div class="buzz-card">
+                    <div class="buzz-icon">🌍</div>
+                    <div class="buzz-title">Global MNC Supplier</div>
+                    <div class="buzz-desc">Trusted partner to multinational corporations worldwide</div>
+                </div>
+                <div class="buzz-card">
+                    <div class="buzz-icon">📊</div>
+                    <div class="buzz-title">Statistical QC</div>
+                    <div class="buzz-desc">Advanced quality control using statistical tools</div>
+                </div>
+                <div class="buzz-card">
+                    <div class="buzz-icon">🔬</div>
+                    <div class="buzz-title">Application Focus</div>
+                    <div class="buzz-desc">Custom solutions for specific end-use applications</div>
+                </div>
+                <div class="buzz-card">
+                    <div class="buzz-icon">🌱</div>
+                    <div class="buzz-title">EHS Commitment</div>
+                    <div class="buzz-desc">Strong environmental, health & safety standards</div>
+                </div>
+                <div class="buzz-card">
+                    <div class="buzz-icon">⚡</div>
+                    <div class="buzz-title">Decisive & Agile</div>
+                    <div class="buzz-desc">Lean management for rapid decision-making</div>
+                </div>
+                <div class="buzz-card">
+                    <div class="buzz-icon">🎯</div>
+                    <div class="buzz-title">Consistency</div>
+                    <div class="buzz-desc">Emphasis on batch-to-batch consistency</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accreditations -->
+        <section class="accred-section" id="accreditations">
+            <div class="section-header">
+                <h2 class="section-title"><span class="gradient">Accreditations</span> & Certifications</h2>
+                <p class="section-subtitle">Committed to international quality standards</p>
+            </div>
+            
+            <div class="accred-grid">
+                <div class="accred-card">
+                    <div class="accred-icon">🏆</div>
+                    <div class="accred-title">ISO 9001:2015</div>
+                    <div class="accred-desc">Quality Management System</div>
+                </div>
+                <div class="accred-card">
+                    <div class="accred-icon">🌱</div>
+                    <div class="accred-title">ISO 14001:2015</div>
+                    <div class="accred-desc">Environmental Management</div>
+                </div>
+                <div class="accred-card">
+                    <div class="accred-icon">🛡️</div>
+                    <div class="accred-title">ISO 45001:2018</div>
+                    <div class="accred-desc">Occupational Health & Safety</div>
+                </div>
+                <div class="accred-card">
+                    <div class="accred-icon">🌍</div>
+                    <div class="accred-title">Export House</div>
+                    <div class="accred-desc">Government Recognized</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="content-section" id="about">
+            <h2>A Brief <span class="gradient">Introduction</span></h2>
+            <p>
+                Devarsons is an ISO 9001, ISO 14001 and ISO 45001 accredited company, developing and producing specialty colorants. 
+                The group was established in 1923 with manufacturing activity based in Ahmedabad. With over 100 years of experience 
+                in Color Application, our product range is specifically designed to cater to customers in various industries such as 
+                Cosmetics, Crop Protection, Plastics, Petroleum Products and others.
+            </p>
+            
+            <div class="quote-box">
+                "Don't find customers for your products, find products for your customers."
+                <div class="quote-author">— Seth Godin</div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="content-section" id="philosophy" style="background: var(--grey); padding: 6rem 5%;">
+            <h2>Application-Based <span class="gradient">Colour Solutions</span></h2>
+            <p>
+                The emphasis within the organization is on developing new molecules or customizing current known molecules for use 
+                in highly specialized applications. Devarsons does not produce any one class of dye but rather an assortment of dyes 
+                with different chemistries to suit highly evolved applications.
+            </p>
+            
+            <div class="quote-box">
+                "The secret of success is to do the common thing uncommonly well."
+                <div class="quote-author">— John D. Rockefeller Jr.</div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="content-section" id="products">
+            <h2>Product <span class="gradient">Lines</span></h2>
+            <p>Comprehensive range of specialty colorants for diverse applications</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <h3>Solvent Colours</h3>
+                    <p>High-performance colorants for industrial applications</p>
+                </div>
+                <div class="product-card">
+                    <h3>Food Colours</h3>
+                    <p>FDA approved, safe for food applications</p>
+                </div>
+                <div class="product-card">
+                    <h3>Cosmetics Colours</h3>
+                    <p>EU Cosmetics, US FDA, Schedule Q India compliant</p>
+                </div>
+                <div class="product-card">
+                    <h3>Acid, Basic & Direct</h3>
+                    <p>Versatile dyes for multiple applications</p>
+                </div>
+                <div class="product-card">
+                    <h3>Metal Complex Dyes</h3>
+                    <p>Superior performance and fastness</p>
+                </div>
+                <div class="product-card">
+                    <h3>Pigments & Emulsions</h3>
+                    <p>High-quality pigment solutions</p>
+                </div>
+                <div class="product-card">
+                    <h3>Lake Colours</h3>
+                    <p>Insoluble pigments for diverse uses</p>
+                </div>
+                <div class="product-card">
+                    <h3>Liquid Dyes</h3>
+                    <p>Ready-to-use liquid formulations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/cab453ed-7d3e-4dfa-9012-038dbc50c1c5/2025-12-05T07-12-42-590Z-32a28241-chat-image-1764918762570-0.jpg" alt="Devarsons">
+                    </div>
+                    <div class="footer-tagline">The Colour Solution Company</div>
+                    <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">
+                        Established 1923 | ISO Certified | Global Supplier
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#philosophy">Philosophy</a></li>
+                        <li><a href="#products">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#accreditations">Certifications</a></li>
+                        <li><a href="#">Policies</a></li>
+                        <li><a href="#">R&D</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:sales@devarsons.com">sales@devarsons.com</a></li>
+                        <li><a href="tel:+912223725120">+91 22 2372 5120</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 Devarsons Industries Pvt. Ltd. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Landing Animation
+        function animateLanding() {
+            const keywords = document.querySelectorAll('.keyword-item');
+            const logo = document.getElementById('logoContainer');
+            
+            keywords.forEach((kw, index) => {
+                setTimeout(() => {
+                    kw.style.opacity = '1';
+                    kw.style.transform = 'scale(1)';
+                    kw.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                }, index * 600);
+            });
+            
+            setTimeout(() => {
+                keywords.forEach(kw => {
+                    kw.style.opacity = '0';
+                    kw.style.transform = 'scale(0.8)';
+                });
+            }, 4500);
+            
+            setTimeout(() => {
+                logo.style.opacity = '1';
+                logo.style.transform = 'translateY(0)';
+                logo.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+            }, 5000);
+        }
+
+        function enterWebsite() {
+            document.getElementById('landing').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('mainSite').classList.add('active');
+            }, 1500);
+        }
+
+        window.addEventListener('load', () => {
+            animateLanding();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
